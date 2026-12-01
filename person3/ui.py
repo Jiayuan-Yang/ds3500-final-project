@@ -42,7 +42,7 @@ def render_insights(api_url=None):
     base_url = api_url or os.environ.get("API_URL", "http://127.0.0.1:8013")
     apply_design()
     render_hero()
-    model_tab, comparable_tab = st.tabs(["Model insights", "Comparable homes"])
+    model_tab, comparable_tab, map_tab = st.tabs(["Model insights", "Comparable homes", "Explore map"])
     with model_tab:
         report = request_data(base_url, "/model-info")
         if report is not None:
@@ -129,6 +129,9 @@ def render_insights(api_url=None):
                             st.info("No homes match yet. Widen the area tolerance or try another neighborhood.")
         elif neighborhoods == []:
             st.info("No comparable homes have been imported yet.")
+    with map_tab:
+        from person3.map_ui import render_property_map
+        render_property_map(base_url, request_data)
     st.markdown('<footer class="insights-footer"><span><strong>AMES / INSIGHTS</strong><br>A small study in understanding home value.</span><span>Historical Ames sales · 2006–2010<br>Educational model · Not a current-market appraisal</span></footer>', unsafe_allow_html=True)
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ if __name__ == "__main__":
     page = AppTest.from_file(str(path)).run(timeout=30)
     assert not page.exception, page.exception
     assert len(page.metric) == 3
-    assert len(page.tabs) == 2
+    assert len(page.tabs) == 3
     page.button[0].click().run(timeout=30)
     assert not page.exception, page.exception
     assert len(page.dataframe) == 1 and len(page.dataframe[0].value) > 0

@@ -88,3 +88,5 @@
  .st-key-insights_metrics,.st-key-insights_importance,.st-key-insights_accuracy,.st-key-insights_comparable_search,.st-key-insights_results {animation:none!important;transform:none!important;opacity:1!important;}
  .stApp *, .stApp *::before, .stApp *::after {transition:none!important;scroll-behavior:auto!important;}
 }
+.st-key-insights_map_controls {padding:25px 30px;background:white;border:1px solid #ececf1;border-radius:24px;margin-bottom:12px;}
+.stApp [data-testid="stDeckGlJsonChart"] {border-radius:22px;overflow:hidden;border:1px solid #e1e5ed;}

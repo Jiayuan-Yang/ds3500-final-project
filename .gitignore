@@ -14,3 +14,5 @@ models/*.joblib
 models/*.pkl
 data/raw/*
 !data/raw/.gitkeep
+
+data/coordinate_coverage.json
