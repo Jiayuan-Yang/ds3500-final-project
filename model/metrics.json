@@ -1,0 +1,85 @@
+{
+  "best_model": "random_forest",
+  "all_models": {
+    "linear_regression": {
+      "validation": {
+        "mae": 20187.666310651683,
+        "rmse": 29658.74301708018,
+        "r2": 0.867001013938755,
+        "n": 585
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "mae": 17381.693916905315,
+        "rmse": 24843.761481049114,
+        "r2": 0.9066793940475216,
+        "n": 585
+      }
+    }
+  },
+  "test": {
+    "mae": 17621.438617180353,
+    "rmse": 26184.862446787312,
+    "r2": 0.8886222332094439,
+    "n": 585
+  },
+  "numeric_features": [
+    "gr_liv_area",
+    "overall_qual",
+    "year_built",
+    "total_bsmt_sf",
+    "garage_cars",
+    "full_bath",
+    "bedroom_abvgr"
+  ],
+  "categorical_features": [
+    "neighborhood"
+  ],
+  "features": [
+    "gr_liv_area",
+    "overall_qual",
+    "year_built",
+    "total_bsmt_sf",
+    "garage_cars",
+    "full_bath",
+    "bedroom_abvgr",
+    "neighborhood"
+  ],
+  "categories": {
+    "neighborhood": [
+      "Blmngtn",
+      "Blueste",
+      "BrDale",
+      "BrkSide",
+      "ClearCr",
+      "CollgCr",
+      "Crawfor",
+      "Edwards",
+      "Gilbert",
+      "Greens",
+      "GrnHill",
+      "IDOTRR",
+      "Landmrk",
+      "MeadowV",
+      "Mitchel",
+      "NAmes",
+      "NPkVill",
+      "NWAmes",
+      "NoRidge",
+      "NridgHt",
+      "OldTown",
+      "SWISU",
+      "Sawyer",
+      "SawyerW",
+      "Somerst",
+      "StoneBr",
+      "Timber",
+      "Veenker"
+    ]
+  },
+  "price_range": [
+    12789.0,
+    625000.0
+  ]
+}
