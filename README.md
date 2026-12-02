@@ -5,7 +5,7 @@ Estimate a sale price from home characteristics and review saved predictions.
 Member | Feature | What users can do
 --- | --- | ---
 Neil | todo | todo
-Jiayuan | todo | todo
+Jiayuan Yang | Prediction history and saved prediction comparison | Save, filter, delete, rerun, and compare estimates. Tests in `tests/test_history.py` and `tests/test_history_comparison.py`.
 Ruichen | todo | todo
 
 ## Run locally
@@ -41,6 +41,9 @@ on both new and existing databases. Run the tests with `python -m pytest`.
 3. Enter a listing ID from the table. **Look up** displays the saved inputs,
    **Predict again** runs the current model on those inputs and saves a new row,
    and **Delete record** removes the selected row.
+4. Under **Compare saved predictions**, select two records from the filtered
+   history. The first is the baseline. The page shows the difference between the
+   second and first saved estimates and marks which model inputs changed.
 
 | Endpoint | Behavior |
 | --- | --- |

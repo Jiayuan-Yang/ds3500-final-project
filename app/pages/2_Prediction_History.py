@@ -85,6 +85,62 @@ st.dataframe(
         "predicted_price": st.column_config.NumberColumn("Predicted price", format="dollar"),
     },
 )
+st.subheader("Compare saved predictions")
+if len(records) < 2:
+    st.caption("At least two predictions must match the current filters to compare them.")
+else:
+    records_by_id = {record["id"]: record for record in records}
+
+    def comparison_label(listing_id: int) -> str:
+        record = records_by_id[listing_id]
+        return (
+            f"#{listing_id} · {record['features']['neighborhood']}"
+            f" · ${record['predicted_price']:,.2f}"
+        )
+
+    selected = st.multiselect(
+        "Saved estimates",
+        options=list(records_by_id),
+        format_func=comparison_label,
+        max_selections=2,
+        placeholder="Select two estimates",
+        help="The first selection is the baseline. The price difference is the second minus the first.",
+    )
+    if len(selected) == 2:
+        baseline, comparison = (records_by_id[listing_id] for listing_id in selected)
+        baseline_price = baseline["predicted_price"]
+        comparison_price = comparison["predicted_price"]
+        difference = round(comparison_price - baseline_price, 2)
+
+        baseline_col, comparison_col, difference_col = st.columns(3)
+        baseline_col.metric(f"Baseline #{baseline['id']}", f"${baseline_price:,.2f}")
+        comparison_col.metric(f"Comparison #{comparison['id']}", f"${comparison_price:,.2f}")
+        sign = "+" if difference > 0 else "−" if difference < 0 else ""
+        difference_col.metric("Price difference", f"{sign}${abs(difference):,.2f}")
+
+        feature_labels = {
+            "gr_liv_area": "Living area (sq ft)",
+            "bedroom_abvgr": "Bedrooms",
+            "full_bath": "Full bathrooms",
+            "neighborhood": "Neighborhood",
+            "overall_qual": "Overall quality",
+            "year_built": "Year built",
+            "total_bsmt_sf": "Basement area (sq ft)",
+            "garage_cars": "Garage capacity (cars)",
+        }
+        st.dataframe(
+            [
+                {
+                    "Input": label,
+                    f"Baseline #{baseline['id']}": str(baseline["features"][field]),
+                    f"Comparison #{comparison['id']}": str(comparison["features"][field]),
+                    "Changed": baseline["features"][field] != comparison["features"][field],
+                }
+                for field, label in feature_labels.items()
+            ],
+            hide_index=True,
+        )
+
 st.subheader("Predicted prices over time")
 chart = (
     alt.Chart(table)
