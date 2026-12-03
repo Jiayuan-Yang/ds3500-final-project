@@ -14,3 +14,6 @@ models/*.joblib
 models/*.pkl
 data/raw/*
 !data/raw/.gitkeep
+
+# Shared application SQLite files
+data/*.db
