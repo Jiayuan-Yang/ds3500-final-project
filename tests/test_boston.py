@@ -56,7 +56,8 @@ def test_api_same_type_no_self_and_order(tmp_path, monkeypatch):
     client = TestClient(boston_api.app)
     assert client.get('/boston/properties', params={'property_type': 'COM'}).status_code == 422
     assert client.get('/boston/properties', params={'property_type': 'R1'}).json()['count'] == 1
-    assert client.get('/boston/properties', params={'zip_code': "' OR"}).json()['count'] == 0
+    assert client.get('/boston/properties', params={'zip_code': "' OR"}).status_code == 422
+    assert client.get('/boston/properties', params={'zip_code': '00000'}).json()['count'] == 0
     result = client.get(f'/boston/properties/{ids[0]}/recommendations').json()
     assert len(result['recommendations']) == 2
     assert [h['property_id'] for h in result['recommendations']] == ids[1:3]
