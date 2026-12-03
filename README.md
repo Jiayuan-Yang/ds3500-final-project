@@ -61,8 +61,14 @@ Implementation and integration instructions: [docs/PERSON3.md](docs/PERSON3.md).
 - `person3/ui.py`: Streamlit analysis charts and comparable-home table, using HTTP requests only.
 - `tests/test_person3.py`: filter/boundary/order, validation, evaluation accuracy, error handling and import isolation tests.
 
-Start with `python -m pip install -r requirements-person3.txt`; follow the linked guide to download data, prepare SQLite, export evaluation results, run the API/UI and test. The optional demo report is explicitly labelled DEMO ONLY and must be replaced by the report from Person 1's final model. Member assignment and teammate PR review should be recorded using the team's actual work.
+For the combined repository, use Python 3.12 and `python -m pip install -r requirements.txt` as above. `requirements-person3.txt` preserves the earlier standalone environment and should only be used in a separate virtual environment, since it pins different model-library versions. Follow the linked guide to prepare SQLite, export evaluation results, and run the analysis API/UI. The optional demo report is explicitly labelled DEMO ONLY and must be replaced by the report from Person 1's final model. Member assignment and teammate PR review should be recorded using the team's actual work.
 
 ## Property recommendation map (separate feature)
 
 Select a historical home and receive two similar properties, shown as three colored pins on a zoomable street map. Uses documented approximate AmesHousing geotags joined to the chosen Kaggle rows by PID (2,918/2,930 matched). Includes an explainable ranking API and tests. Setup and integration: [docs/PROPERTY_MAP.md](docs/PROPERTY_MAP.md).
+
+## Boston data and imagery preview
+
+The optional Boston preview includes reproducible data cleaning, SQLite-backed home recommendations, and a linked aerial/Street View panel. Setup: [docs/BOSTON_DATA.md](docs/BOSTON_DATA.md). Run its API with `python -m uvicorn person3.boston_api:app --port 8015` and its page with `python -m streamlit run person3/boston_page.py --server.port 8515` after preparing the data. Dataset adoption and replacement-model training remain separate decisions; the default prediction/history app continues to use Ames.
+
+The Person 3 analysis, Ames map, and Boston preview use the separate entry points documented in their guides. Merging these modules does not automatically add them to `main:app` or the prediction/history Streamlit navigation. Generated CSVs, SQLite databases and evaluation reports are reproduced locally rather than committed. Inline Google Street View requires a configured API key; aerial imagery and external Street View links work without it.

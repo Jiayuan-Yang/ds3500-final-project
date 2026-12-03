@@ -16,7 +16,7 @@ In another terminal:
 python -m streamlit run person3/boston_page.py --server.port 8515
 ```
 
-Use existing `requirements-person3.txt`. Optional environment variables: `BOSTON_DB_PATH` for the separate database and `BOSTON_API_URL` for the preview backend. SQLite reads and parameterized filters drive property selection and recommendations.
+For the combined repository, use Python 3.12 and install `requirements.txt`. The earlier `requirements-person3.txt` pins a standalone environment and should only be installed in a separate virtual environment. Optional environment variables: `BOSTON_DB_PATH` for the separate database and `BOSTON_API_URL` for the preview backend. SQLite reads and parameterized filters drive property selection and recommendations.
 
 Boston API:
 
