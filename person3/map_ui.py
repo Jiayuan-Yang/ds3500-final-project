@@ -17,15 +17,21 @@ def build_deck(homes, result):
     featured = [dict(primary, role="Selected home", icon=pin_icon("#1671e3"))]
     for index, home in enumerate(result["recommendations"], 1):
         featured.append(dict(home, role=f"Similar home {index}", icon=pin_icon(["#e28c43", "#8a71c4"][index-1])))
-    for home in featured:
+    for index, home in enumerate(featured):
         home["price_label"] = f"${home['sale_price']:,.0f}"
-    background = [dict(h, role="Historical Ames home", price_label=f"${h['sale_price']:,.0f}") for h in homes]
+        close = any(other is not home and
+                    math.hypot((home['latitude']-other['latitude'])*111000,
+                               (home['longitude']-other['longitude'])*82000) < 35
+                    for other in featured)
+        # Spread close pins in screen pixels; never alter geographic coordinates.
+        home['pin_offset'] = [[0, -10], [-17, 7], [17, 7]][index] if close else [0, 0]
+    background = [dict(h, role="Historical home", price_label=f"${h['sale_price']:,.0f}") for h in homes]
     layers = [
         pdk.Layer("ScatterplotLayer", background, id="browse-homes", get_position=["longitude", "latitude"],
                   get_radius=12, radius_min_pixels=3, radius_max_pixels=5,
                   get_fill_color=[111, 143, 177, 110], pickable=True),
         pdk.Layer("IconLayer", featured, id="property-pins", get_position=["longitude", "latitude"],
-                  get_icon="icon", get_size=44, pickable=True),
+                  get_icon="icon", get_size=44, get_pixel_offset="pin_offset", pickable=True),
     ]
     span = max(max(h["longitude"] for h in featured)-min(h["longitude"] for h in featured),
                max(h["latitude"] for h in featured)-min(h["latitude"] for h in featured), .006)
@@ -76,9 +82,14 @@ def render_property_map(base_url, fetch):
     if result is None:
         return
     st.caption("🔵 Selected home　🟠 Similar home 1　🟣 Similar home 2　· Small dots: other historical homes. Click any marker to make it the selected home.")
-    st.pydeck_chart(build_deck(homes, result), height=440, key="person3_street_map",
-                    selection_mode="single-object", on_select=_handle_map_selection)
-    st.caption("Drag to move · Scroll or pinch to zoom · Hover for home details. Street names load with the online CARTO/OpenStreetMap basemap and change with zoom; they are not historical 2006–2010 street records.")
+    map_column, imagery_column = st.columns([2.1, 1], gap="large")
+    with map_column:
+        st.pydeck_chart(build_deck(homes, result), height=440, key="person3_street_map",
+                        selection_mode="single-object", on_select=_handle_map_selection)
+    with imagery_column:
+        from person3.street_view import render_street_view
+        render_street_view(result["selected"])
+    st.caption("Drag to move · Scroll or pinch to zoom · Hover for home details. Nearby pins are slightly offset for visibility; coordinates are unchanged. Street names load with the online CARTO/OpenStreetMap basemap and change with zoom; they are not historical 2006–2010 street records.")
     cards = [result["selected"]] + result["recommendations"]
     for index, (column, home) in enumerate(zip(st.columns(len(cards)), cards)):
         with column:
