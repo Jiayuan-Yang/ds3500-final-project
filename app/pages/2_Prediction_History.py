@@ -10,11 +10,12 @@ from app.api_client import (
     predict_saved_listing,
 )
 
+st.set_page_config(page_title="Boston · Prediction History", layout="wide")
 st.title("Prediction history")
 
 with st.sidebar:
     st.header("Filter history")
-    neighborhood = st.text_input("Neighborhood").strip()
+    zip_code = st.text_input("ZIP code").strip()
     start_date = st.date_input("From (UTC)", value=None)
     end_date = st.date_input("Through (UTC)", value=None)
 
@@ -49,8 +50,8 @@ if start_date and end_date and start_date > end_date:
     st.stop()
 
 params = {}
-if neighborhood:
-    params["neighborhood"] = neighborhood
+if zip_code:
+    params["zip_code"] = zip_code
 if start_date:
     params["start_date"] = start_date.isoformat()
 if end_date:
@@ -70,6 +71,7 @@ table = pd.DataFrame(
     {
         "id": record["id"],
         "created_at": record["created_at"],
+        "model_id": record["model_id"],
         "predicted_price": record["predicted_price"],
         **record["features"],
     }

@@ -1,10 +1,6 @@
+from contextlib import closing
 from src.database import get_connection
 
-def get_neighborhoods() -> list:
-    """Neighborhoods stored in the database (used for the prediction form dropdown)."""
-    conn = get_connection()
-    try:
-        rows = conn.execute("SELECT DISTINCT neighborhood FROM houses ORDER BY neighborhood").fetchall()
-    finally:
-        conn.close()
-    return [r["neighborhood"] for r in rows]
+def get_zip_codes() -> list[str]:
+    with closing(get_connection()) as conn:
+        return [r[0] for r in conn.execute("SELECT DISTINCT zip_code FROM boston_homes ORDER BY zip_code")]

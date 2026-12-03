@@ -11,7 +11,7 @@ from person3.schemas import ModelInfo
 
 
 def export_model_info(model, X_test, y_test, output_path, *, model_id,
-                      model_name, split_description, dataset="Ames Housing (Kaggle)"):
+                      model_name, split_description, dataset="Ames Housing (Kaggle)", dataset_notes=None):
     """Accept a fitted sklearn estimator/pipeline and its untouched held-out inputs.
 
     X_test must be a DataFrame in the SAME raw-feature schema consumed by model.
@@ -46,7 +46,7 @@ def export_model_info(model, X_test, y_test, output_path, *, model_id,
         "importance_method": "Held-out permutation importance: decrease in R², 5 repeats, seed 3500",
         "feature_importances": features,
         "evaluation_points": [{"actual": float(actual[i]), "predicted": float(predicted[i])} for i in indices],
-        "notes": ["Prices reflect historical Ames sales (2006–2010), not today's market.",
+        "notes": (list(dataset_notes) if dataset_notes is not None else ["Prices reflect historical Ames sales (2006–2010), not today's market."]) + [
                   "MAE and RMSE are in USD; MAE is not an individual confidence interval.",
                   "Permutation importance measures this model's reliance on a feature, not causal effects.",
                   "Correlated inputs can share importance; negative estimates can occur.",

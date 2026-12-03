@@ -1,3 +1,5 @@
+> 历史 Ames 原型说明。当前正式 Boston 应用请使用根目录 README 和 [Boston 接入说明](BOSTON_INTEGRATION.md)。以下旧命令、字段和数据源不适用于当前默认应用。
+
 # Person 3 — Model insights and comparable homes
 
 你的部分已实现为独立模块，可挂到团队 FastAPI 应用，也可单独运行。它包含真实模型评估结果的展示，以及从 SQLite 查询真实 Ames 成交记录的功能。

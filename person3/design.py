@@ -43,18 +43,21 @@ def apply_design():
     st.markdown("<style>" + STYLE.read_text() + "</style>", unsafe_allow_html=True)
 
 
-def render_hero():
+def render_hero(boston=False):
+    city = "Boston, Massachusetts" if boston else "Ames, Iowa"
+    brand = "BOSTON" if boston else "AMES"
+    years = "2023–2025 sales · FY26 attributes" if boston else "2006–2010 sales"
     svg = base64.b64encode(HOUSE.encode()).decode()
-    st.markdown(f'''<div class="insights-nav"><span class="insights-brand"><span class="brand-dot"></span> AMES<span class="brand-separator">/</span>INSIGHTS</span><span class="nav-note">A closer look at home value</span><span class="study-pill">DS3500 · Historical study</span></div>
-<section class="insights-hero" aria-label="Ames Housing model insights">
+    st.markdown(f'''<div class="insights-nav"><span class="insights-brand"><span class="brand-dot"></span> {brand}<span class="brand-separator">/</span>INSIGHTS</span><span class="nav-note">A closer look at home value</span><span class="study-pill">DS3500 · Historical study</span></div>
+<section class="insights-hero" aria-label="{brand} Housing model insights">
 <div class="hero-copy"><div class="eyebrow">THE STORY BEHIND THE PRICE</div>
 <h1>A clearer view.<br><span>Of home value.</span></h1>
 <p>Explore what shapes a prediction.<br>Then put it beside real homes.</p>
-<div class="hero-tags"><span>Ames, Iowa</span><span>2006–2010 sales</span></div>
+<div class="hero-tags"><span>{city}</span><span>{years}</span></div>
 <div class="scroll-cue"><span class="scroll-line"></span> Scroll to explore the model <span aria-hidden="true">↓</span></div></div>
 <div class="hero-art"><div class="art-orbit"></div><img class="house-illustration" src="data:image/svg+xml;base64,{svg}" alt="Isometric illustration of a house, representing the property features analyzed by the model">
 <div class="art-label label-top"><span class="signal-dot"></span> Real homes. Measurable signals.</div>
-<div class="art-label label-bottom"><span class="label-eyebrow">A HOUSE, IN CONTEXT</span><strong>Space. Quality. Location.</strong></div></div></section>''', unsafe_allow_html=True)
+<div class="art-label label-bottom"><span class="label-eyebrow">A HOUSE, IN CONTEXT</span><strong>Space. Features. Location.</strong></div></div></section>''', unsafe_allow_html=True)
 
 
 def section_heading(number, eyebrow, title, description):
