@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+.streamlit/secrets.toml
 *.sqlite3
 *.sqlite3-*
 *.db
@@ -17,3 +18,4 @@ data/raw/*
 
 # Shared application SQLite files
 data/*.db
+data/coordinate_coverage.json
